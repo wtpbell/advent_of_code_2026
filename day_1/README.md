@@ -79,6 +79,6 @@ Let `N` be the total number of IDs and `K` be the number of unique IDs.
 ### Compile and Run
 
 ```bash
-c++ -std=c++17 -Wall -Wextra -Werror main.cpp -o day01
+c++ -std=c++17 -Wall -Wextra -Werror approach_1.cpp -o day01
 ./day01
 ```

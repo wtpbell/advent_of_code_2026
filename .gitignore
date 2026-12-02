@@ -1,1 +1,11 @@
+# IDE
 .vscode/
+
+# Compiled files
+*.o
+a.out
+day01
+
+# Personal puzzle inputs
+input.txt
+input.csv

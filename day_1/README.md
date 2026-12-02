@@ -1,4 +1,7 @@
---- Day 1: Dusty Shed ---
+# Day 1: Dusty Shed
+
+## Part One
+
 "So, you know how we've been having such bad weather?" The Elf's hat is almost blown off her head as she leads you further into the outskirts of the North Pole complex. "The planes haven't been able to fly for a while, which means we're getting quite low on supplies. If we don't get new parts soon, we won't have time to make all the presents for Christmas!"
 
 She leads you around a corner and toward a building you've never been inside. "Of course, we haven't always used planes." You almost trip over a long piece of metal as she slowly pushes open a rusty door on the side of the building. It takes your vision a few moments to adjust to the darkness; at first, all you can make out is dust and cobwebs.
@@ -17,8 +20,11 @@ Unfortunately, although there was clearly a careful inventory management system 
 
 You approach a group of Elves searching for the contraptions, gizmos, and apparatuses. They have had no luck searching through the hundreds of crates, but one of the Elves seems to recall that they used to have a lot of apparatuses and gizmos and contraptions.
 
-Maybe there's a faster way to find what they're looking for: identify the three most common IDs in the list. For example:
+Maybe there's a faster way to find what they're looking for: identify the **three most common IDs** in the list.
 
+### Example
+
+```text
 57
 57
 55
@@ -40,6 +46,39 @@ Maybe there's a faster way to find what they're looking for: identify the three 
 43
 43
 76
-In this list, the three most common IDs are 76, 57, and 43. Surely, these are the IDs for the gizmos, contraptions, and apparatuses! (Multiplying these IDs together gives 186276.)
+```
 
-Analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?
+In this list, the three most common IDs are `76`, `57`, and `43`. Surely, these are the IDs for the gizmos, contraptions, and apparatuses! (Multiplying these IDs together gives `186276`.)
+
+**Analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?**
+
+---
+
+## Solution
+
+### Approach
+
+1. Read the input file using `std::ifstream`.
+2. Count the occurrences of each ID using `std::unordered_map<int, int>`.
+3. Maintain the three most frequent IDs using
+   `std::array<std::pair<int, int>, 3>`.
+4. Find the top three in a single traversal using bounded insertion.
+5. Multiply the three IDs together.
+
+### Complexity
+
+Let `N` be the total number of IDs and `K` be the number of unique IDs.
+
+| Operation | Time Complexity | Space Complexity |
+| --- | --- | --- |
+| Frequency counting | O(N) average | O(K) |
+| Finding the top three | O(K) | O(1) |
+| Multiplication | O(1) | O(1) |
+| Overall | O(N) average | O(K) |
+
+### Compile and Run
+
+```bash
+c++ -std=c++17 -Wall -Wextra -Werror main.cpp -o day01
+./day01
+```

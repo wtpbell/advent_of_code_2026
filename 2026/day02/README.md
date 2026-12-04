@@ -173,119 +173,57 @@ Use the Elves' trick to rearrange the instructions in the program.
 Starting at a red waypoint, **what distance would the rearranged program
 cause the robot to travel?**
 
-### Answer
-
-TODO
-
-Status: In Progress
-
----
-
-## Solution
-
-### Part One
-
-#### Approach
-
-1. Read the input file using `std::ifstream`.
-2. Represent the repeating waypoint pattern using a fixed string,
-   `roygbv`.
-3. Initialize the robot's current position to index `0` (red).
-4. Traverse each instruction in the input.
-5. Find the corresponding target index in the waypoint pattern.
-6. Calculate the forward distance using modular arithmetic.
-7. If the distance is zero, travel one complete cycle.
-8. Accumulate the distance and update the current position.
-
-#### Modular Arithmetic
-
-The forward distance is calculated using:
-
-```cpp
-size_t distance = (target + waypoints.size() - current)
-                  % waypoints.size();
-
-if (distance == 0)
-    distance = waypoints.size();
-```
-
-This handles three possible cases:
-
-| Current | Target | Distance | Description |
-| ---: | ---: | ---: | --- |
-| 1 | 4 | 3 | Normal forward movement |
-| 5 | 4 | 5 | Wrap around the pattern |
-| 4 | 4 | 6 | Complete cycle |
-
-#### Complexity
-
-Let `N` be the number of instructions and `K` be the number of
-waypoint colors.
-
-| Operation | Time Complexity | Space Complexity |
-| --- | --- | --- |
-| Reading input | O(N) | O(N) |
-| Finding target indices | O(N × K) | O(1) |
-| Calculating distances | O(N) | O(1) |
-| Overall | O(N) | O(N) |
-
-Since `K = 6` is constant, `O(N × K)` simplifies to `O(N)`.
-
-The algorithm uses O(1) auxiliary space, excluding input storage.
-
-#### Concepts Learned
-
-- Modular arithmetic
-- Circular traversal
-- State tracking
-- Index mapping
-- Unsigned integer underflow
-- Accumulation
-
-### Part Two
-
-#### Initial Thoughts
-
-TODO
-
-#### Approach
-
-TODO
-
-#### Complexity
-
-TODO
-
-#### Concepts Learned
-
-TODO
-
 ---
 
 ## Compile and Run
 
-Run the following commands from the repository root.
+Run all commands from the repository root.
 
-### Compile
+### Part One
+
+#### Approach 1: Nested Loops
 
 ```bash
-make YEAR=2026 DAY=02 APPROACH=1
+make run YEAR=2026 DAY=02 PART=01 APPROACH=1
 ```
 
-### Compile and Execute
+#### Approach 2: String Lookup
 
 ```bash
-make run YEAR=2026 DAY=02 APPROACH=1
+make run YEAR=2026 DAY=02 PART=01 APPROACH=2
+```
+
+### Part Two
+
+#### Approach 1: Basic Greedy Algorithm
+
+```bash
+make run YEAR=2026 DAY=02 PART=02 APPROACH=1
+```
+
+### Compile Without Executing
+
+```bash
+make YEAR=2026 DAY=02 PART=02 APPROACH=1
 ```
 
 ### Clean
 
+Remove all build files for the selected part:
+
 ```bash
-make clean YEAR=2026 DAY=02
+make clean YEAR=2026 DAY=02 PART=01
+make clean YEAR=2026 DAY=02 PART=02
 ```
 
 ### Rebuild
 
 ```bash
-make re YEAR=2026 DAY=02 APPROACH=1
+make re YEAR=2026 DAY=02 PART=02 APPROACH=1
+```
+
+### Clean All Build Files
+
+```bash
+make fclean
 ```

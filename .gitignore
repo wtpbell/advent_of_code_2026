@@ -1,11 +1,11 @@
-# IDE
-.vscode/
-
-# Compiled files
+# Build artifacts
+build/
 *.o
-a.out
-day01
+*.d
+*.out
 
-# Personal puzzle inputs
-input.txt
-input.csv
+# System files
+.DS_Store
+
+# Vscode
+.vscode/

@@ -78,7 +78,28 @@ Let `N` be the total number of IDs and `K` be the number of unique IDs.
 
 ### Compile and Run
 
+Run the following commands from the repository root.
+
+Compile the solution:
+
 ```bash
-c++ -std=c++17 -Wall -Wextra -Werror approach_1.cpp -o day01
-./day01
+make YEAR=2026 DAY=01 APPROACH=1
+```
+
+Compile and execute the solution:
+
+```bash
+make run YEAR=2026 DAY=01 APPROACH=1
+```
+
+Clean the build files:
+
+```bash
+make clean YEAR=2026 DAY=01
+```
+
+Rebuild the solution:
+
+```bash
+make re YEAR=2026 DAY=01 APPROACH=1
 ```
